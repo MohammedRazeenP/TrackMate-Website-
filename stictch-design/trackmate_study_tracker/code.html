@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TrackMate Study Tracker</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Epilogue:wght@400;500;700&amp;family=Be+Vietnam+Pro:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-tint": "#ddb7ff", "surface-container": "#231d28", tertiary: "#ffb779", "outline-variant": "#4d4354", "on-surface-variant": "#cfc2d7", "on-error": "#690005", "surface-bright": "#3e3742", "surface-dim": "#17111b", "on-primary-fixed-variant": "#6900b3", "surface-container-high": "#2e2832", "on-secondary-fixed-variant": "#5c3286", "on-error-container": "#ffdad6", outline: "#988ca0", error: "#ffb4ab", "on-background": "#ebdfee", "surface-container-low": "#1f1924", "on-tertiary": "#4c2700", surface: "#17111b", "inverse-primary": "#861fdc", "surface-container-lowest": "#110c16", "secondary-fixed": "#f0dbff", "secondary-fixed-dim": "#ddb8ff", background: "#17111b", "on-surface": "#ebdfee", "on-primary": "#490080", "tertiary-fixed": "#ffdcc1", "tertiary-fixed-dim": "#ffb779", "tertiary-container": "#ac661e", "primary-fixed": "#f0dbff", "on-tertiary-fixed-variant": "#6c3a00", "on-secondary": "#44186d", "on-secondary-container": "#d3a5ff", "primary-container": "#b76dff", "on-tertiary-fixed": "#2e1500", secondary: "#ddb8ff", "inverse-surface": "#ebdfee", "secondary-container": "#5f3488", primary: "#ddb7ff", "on-primary-fixed": "#2c0051", "primary-fixed-dim": "#ddb7ff", "on-primary-container": "#400071", "surface-variant": "#39323d", "error-container": "#93000a", "surface-container-highest": "#39323d", "inverse-on-surface": "#352e39", "on-tertiary-container": "#0c0300", "on-secondary-fixed": "#2c0051"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {stack_md: "16px", margin: "32px", gutter: "24px", unit: "4px", container_max_width: "1280px", stack_lg: "32px", stack_sm: "8px"}, fontFamily: {"body-lg": ["Epilogue"], caption: ["Be Vietnam Pro"], display: ["Inter"], "body-sm": ["Epilogue"], "body-md": ["Epilogue"], h1: ["Inter"], button: ["Be Vietnam Pro"], h2: ["Inter"], h3: ["Inter"]}, fontSize: {h2: ["24px", {lineHeight: "1.3", fontWeight: "600"}], display: ["48px", {lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "700"}], caption: ["12px", {lineHeight: "1.4", letterSpacing: "0.02em", fontWeight: "500"}], "body-md": ["16px", {lineHeight: "1.6", fontWeight: "400"}], h3: ["20px", {lineHeight: "1.4", fontWeight: "600"}], "body-sm": ["14px", {lineHeight: "1.5", fontWeight: "400"}], h1: ["32px", {lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "600"}], "body-lg": ["18px", {lineHeight: "1.6", fontWeight: "400"}], button: ["14px", {lineHeight: "1", letterSpacing: "0.01em", fontWeight: "600"}]}}}};</script>
+<style>
+        .glass-card {
+            background: rgba(19, 19, 26, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid;
+            border-image-source: linear-gradient(to bottom right, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+            border-image-slice: 1;
+        }
+        .glow-card:hover {
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.08);
+            border-color: #7C3AED;
+            background: #1C1C26;
+        }
+        .glass-modal {
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-['Inter'] min-h-screen flex flex-col md:flex-row">
+<!-- Side Nav (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen w-64 border-r border-white/10 bg-[#0A0A0F] flat p-4 gap-2 sticky top-0">
+<div class="mb-8 px-4 py-2">
+<h1 class="text-lg font-bold text-white tracking-tighter">TrackMate</h1>
+<p class="text-xs text-slate-400 mt-1">Deep Focus Mode</p>
+</div>
+<button class="bg-[#7C3AED] text-white hover:scale-95 hover:shadow-[0_0_20px_rgba(124,58,237,0.2)] transition-all rounded-lg py-3 px-4 flex items-center justify-center gap-2 mb-6 font-button text-button">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+            New Session
+        </button>
+<div class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-violet-600/10 text-violet-500 border-r-2 border-violet-600 font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">timer</span>
+                Study Tracker
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+                Expenses
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">hub</span>
+                Connect
+            </a>
+</div>
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:bg-white/5 hover:text-white transition-all font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined">help_outline</span>
+                Support
+            </a>
+<div class="mt-4 px-4 flex items-center gap-3">
+<img alt="TrackMate Admin" class="w-10 h-10 rounded-full border border-white/10" data-alt="Close up portrait of a young professional student with subtle lighting, dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQt9-e9jbEvGlZUdH1lk7KGYS5184_OFm97hQdmbS3RE5sz3-I-3NINFoelqrKq4aZmSKwpYb_qAX0vNac0N8XtJPAzPSfeKIW6Gf75x8liQuO7FgngValwvsGb2GgWiZG3QfRqvMFkHc6yj-yjgSOVTMrwIO4a2P8bsOVp5A53L9cNpHo5i-8JVM0Oq3cZtTfbCQwqUf7Ky19wJQUu7D3KOCzxL8Fgtr5CizrSxzrXvA_YFqX41QOBWKcIYtjIEGxtNSz4VNfD0Af"/>
+<div class="flex flex-col">
+<span class="text-sm font-medium text-white">Student Profile</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- Top App Bar (Mobile) -->
+<header class="md:hidden flex justify-between items-center px-6 py-3 w-full bg-[#0A0A0F]/80 backdrop-blur-xl border-b border-white/10 shadow-[0_0_20px_rgba(124,58,237,0.05)] docked full-width top-0 z-50 sticky">
+<h1 class="text-xl font-black tracking-tighter text-white font-['Inter'] tracking-tight">TrackMate</h1>
+<div class="flex gap-4">
+<button class="text-slate-400 hover:text-violet-400 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-slate-400 hover:text-violet-400 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<img alt="Student Profile" class="w-8 h-8 rounded-full border border-white/10" data-alt="Close up portrait of a young professional student with subtle lighting, dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjWtsfvaVqYHVAbk-PcpX0lgqqXTcltq-W8u-twWyVsZQTUIF-_yBu4L6IIIZmLibW-VZVTSc8XcXneGLBeVxinhqqkm58dXntmVcPdP3be3rKeoJAVyoYPnUzn8_3yHK6wHf5AQrXoTKcv8VGjGPuHE9yls_ZQ8RKYesGoolToib0NBoJ6a30g_RGH7HPXJ8A4tP1pGF0m-bxakzJVlU1VUz31kZ6WoWpOWlGjRK037k87Zj5vqd6EgLmONFaJvb-H96Jn4s9KwvE"/>
+</div>
+</header>
+<div class="p-gutter lg:p-margin max-w-container_max_width mx-auto w-full flex flex-col gap-stack_lg">
+<!-- Active Session Timer -->
+<section class="glass-card rounded-[24px] p-8 flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Decorative background elements -->
+<div class="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none opacity-20">
+<div class="absolute top-[-50%] left-[-10%] w-[60%] h-[150%] bg-[#7C3AED] blur-[120px] rounded-full mix-blend-screen"></div>
+<div class="absolute bottom-[-50%] right-[-10%] w-[40%] h-[120%] bg-[#06B6D4] blur-[100px] rounded-full mix-blend-screen"></div>
+</div>
+<div class="z-10 flex flex-col items-center w-full max-w-md">
+<div class="flex items-center gap-2 mb-6 bg-surface-container-high/50 px-4 py-2 rounded-full border border-white/5">
+<span class="w-2 h-2 rounded-full bg-[#06B6D4] animate-pulse"></span>
+<span class="text-caption font-caption text-on-surface-variant">Currently studying: Mathematics</span>
+<button class="ml-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+<div class="relative w-64 h-64 flex items-center justify-center mb-8">
+<svg class="absolute w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="48" stroke="rgba(255,255,255,0.05)" stroke-width="2"></circle>
+<circle cx="50" cy="50" fill="none" r="48" stroke="#7C3AED" stroke-dasharray="301.59" stroke-dashoffset="75.39" stroke-linecap="round" stroke-width="2"></circle>
+</svg>
+<div class="text-center">
+<span class="text-display font-display text-white tracking-tighter">02:45:30</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Session Target: 3h</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-white hover:border-white/20 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">stop</span>
+</button>
+<button class="w-16 h-16 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] flex items-center justify-center text-white shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:scale-95 transition-all">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant flex items-center justify-center text-on-surface-variant hover:text-white hover:border-white/20 transition-all">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">skip_next</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Subject Cards Grid -->
+<section>
+<div class="flex items-center justify-between mb-stack_md">
+<h2 class="text-h2 font-h2 text-white">Subject Progress</h2>
+<button class="text-body-sm font-body-sm text-primary hover:text-primary-fixed-dim transition-colors flex items-center gap-1">
+                        View All <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="glass-card glow-card rounded-2xl p-6 transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider border border-[#06B6D4] text-[#06B6D4] bg-[#06B6D4]/5 mb-2 inline-block">Computer Science</span>
+<h3 class="text-h3 font-h3 text-white">Data Structures</h3>
+</div>
+<div class="flex items-center gap-1 bg-surface-container/50 px-2 py-1 rounded text-caption font-caption text-tertiary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                                12d
+                            </div>
+</div>
+<div class="flex items-end justify-between mt-auto">
+<div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-1">Weekly Goal: 10h</p>
+<div class="flex items-baseline gap-1">
+<span class="text-h2 font-h2 text-white">6.5h</span>
+<span class="text-caption font-caption text-on-surface-variant">/ 10h</span>
+</div>
+</div>
+<div class="relative w-14 h-14 flex items-center justify-center">
+<svg class="absolute w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-variant" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-[#06B6D4]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="65, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="text-caption font-caption font-bold text-white">65%</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-card glow-card rounded-2xl p-6 transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider border border-[#7C3AED] text-[#7C3AED] bg-[#7C3AED]/5 mb-2 inline-block">Mathematics</span>
+<h3 class="text-h3 font-h3 text-white">Calculus II</h3>
+</div>
+<div class="flex items-center gap-1 bg-surface-container/50 px-2 py-1 rounded text-caption font-caption text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px]">local_fire_department</span>
+                                0d
+                            </div>
+</div>
+<div class="flex items-end justify-between mt-auto">
+<div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-1">Weekly Goal: 8h</p>
+<div class="flex items-baseline gap-1">
+<span class="text-h2 font-h2 text-white">4.2h</span>
+<span class="text-caption font-caption text-on-surface-variant">/ 8h</span>
+</div>
+</div>
+<div class="relative w-14 h-14 flex items-center justify-center">
+<svg class="absolute w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-variant" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-[#7C3AED]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="52, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="text-caption font-caption font-bold text-white">52%</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-card glow-card rounded-2xl p-6 transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider border border-[#E7C365] text-[#E7C365] bg-[#E7C365]/5 mb-2 inline-block">Physics</span>
+<h3 class="text-h3 font-h3 text-white">Quantum Mech</h3>
+</div>
+<div class="flex items-center gap-1 bg-surface-container/50 px-2 py-1 rounded text-caption font-caption text-tertiary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+                                5d
+                            </div>
+</div>
+<div class="flex items-end justify-between mt-auto">
+<div>
+<p class="text-body-sm font-body-sm text-on-surface-variant mb-1">Weekly Goal: 6h</p>
+<div class="flex items-baseline gap-1">
+<span class="text-h2 font-h2 text-white">5.5h</span>
+<span class="text-caption font-caption text-on-surface-variant">/ 6h</span>
+</div>
+</div>
+<div class="relative w-14 h-14 flex items-center justify-center">
+<svg class="absolute w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-variant" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-[#E7C365]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="91, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="text-caption font-caption font-bold text-white">91%</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Charts Section -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter pb-margin">
+<!-- Bar Chart: 7-Day History -->
+<div class="glass-card rounded-2xl p-6">
+<h3 class="text-h3 font-h3 text-white mb-6">Study History (7 Days)</h3>
+<div class="h-48 flex items-end justify-between gap-2 px-2">
+<!-- Bars -->
+<div class="w-full flex flex-col justify-end items-center gap-2 group cursor-pointer">
+<div class="w-full bg-[#7C3AED]/20 hover:bg-[#7C3AED] rounded-t-sm transition-all h-[40%] relative">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity">2.4h</span>
+</div>
+<span class="text-caption font-caption text-on-surface-variant">Mon</span>
+</div>
+<div class="w-full flex flex-col justify-end items-center gap-2 group cursor-pointer">
+<div class="w-full bg-[#7C3AED]/20 hover:bg-[#7C3AED] rounded-t-sm transition-all h-[60%] relative">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity">4.2h</span>
+</div>
+<span class="text-caption font-caption text-on-surface-variant">Tue</span>
+</div>
+<div class="w-full flex flex-col justify-end items-center gap-2 group cursor-pointer">
+<div class="w-full bg-[#7C3AED]/20 hover:bg-[#7C3AED] rounded-t-sm transition-all h-[80%] relative">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity">5.8h</span>
+</div>
+<span class="text-caption font-caption text-on-surface-variant">Wed</span>
+</div>
+<div class="w-full flex flex-col justify-end items-center gap-2 group cursor-pointer">
+<div class="w-full bg-[#7C3AED] rounded-t-sm transition-all h-[100%] relative">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-white">7.2h</span>
+</div>
+<span class="text-caption font-caption text-white font-bold">Thu</span>
+</div>
+<div class="w-full flex flex-col justify-end items-center gap-2 group cursor-pointer">
+<div class="w-full bg-[#7C3AED]/20 hover:bg-[#7C3AED] rounded-t-sm transition-all h-[30%] relative">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity">1.5h</span>
+</div>
+<span class="text-caption font-caption text-on-surface-variant">Fri</span>
+</div>
+<div class="w-full flex flex-col justify-end items-center gap-2 group cursor-pointer">
+<div class="w-full bg-[#7C3AED]/20 hover:bg-[#7C3AED] rounded-t-sm transition-all h-[50%] relative">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity">3.5h</span>
+</div>
+<span class="text-caption font-caption text-on-surface-variant">Sat</span>
+</div>
+<div class="w-full flex flex-col justify-end items-center gap-2 group cursor-pointer">
+<div class="w-full bg-[#7C3AED]/20 hover:bg-[#7C3AED] rounded-t-sm transition-all h-[70%] relative">
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-white opacity-0 group-hover:opacity-100 transition-opacity">4.9h</span>
+</div>
+<span class="text-caption font-caption text-on-surface-variant">Sun</span>
+</div>
+</div>
+</div>
+<!-- Horizontal Bar Chart: Target vs Actual -->
+<div class="glass-card rounded-2xl p-6">
+<h3 class="text-h3 font-h3 text-white mb-6">Target vs Actual</h3>
+<div class="flex flex-col gap-4">
+<!-- Row 1 -->
+<div>
+<div class="flex justify-between text-caption font-caption mb-1">
+<span class="text-white">Computer Science</span>
+<span class="text-on-surface-variant">6.5h / 10h</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-[#06B6D4] rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<!-- Row 2 -->
+<div>
+<div class="flex justify-between text-caption font-caption mb-1">
+<span class="text-white">Mathematics</span>
+<span class="text-on-surface-variant">4.2h / 8h</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-[#7C3AED] rounded-full" style="width: 52%;"></div>
+</div>
+</div>
+<!-- Row 3 -->
+<div>
+<div class="flex justify-between text-caption font-caption mb-1">
+<span class="text-white">Physics</span>
+<span class="text-on-surface-variant">5.5h / 6h</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-[#E7C365] rounded-full" style="width: 91%;"></div>
+</div>
+</div>
+<!-- Row 4 -->
+<div>
+<div class="flex justify-between text-caption font-caption mb-1">
+<span class="text-white">Literature</span>
+<span class="text-on-surface-variant">1.0h / 4h</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-error rounded-full" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Nav (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 py-3 z-50 bg-[#0A0A0F]/90 backdrop-blur-md rounded-t-2xl border-t border-white/10 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+<a class="flex flex-col items-center text-slate-500 active:bg-violet-500/10 transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] uppercase tracking-widest font-bold mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center text-violet-500 scale-110 active:bg-violet-500/10 transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-[10px] uppercase tracking-widest font-bold mt-1">Study</span>
+</a>
+<a class="flex flex-col items-center text-slate-500 active:bg-violet-500/10 transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-[10px] uppercase tracking-widest font-bold mt-1">Pay</span>
+</a>
+<a class="flex flex-col items-center text-slate-500 active:bg-violet-500/10 transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] uppercase tracking-widest font-bold mt-1">Social</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-surface-tint: #ddb7ff;
+  --color-surface-container: #231d28;
+  --color-tertiary: #ffb779;
+  --color-outline-variant: #4d4354;
+  --color-on-surface-variant: #cfc2d7;
+  --color-on-error: #690005;
+  --color-surface-bright: #3e3742;
+  --color-surface-dim: #17111b;
+  --color-on-primary-fixed-variant: #6900b3;
+  --color-surface-container-high: #2e2832;
+  --color-on-secondary-fixed-variant: #5c3286;
+  --color-on-error-container: #ffdad6;
+  --color-outline: #988ca0;
+  --color-error: #ffb4ab;
+  --color-on-background: #ebdfee;
+  --color-surface-container-low: #1f1924;
+  --color-on-tertiary: #4c2700;
+  --color-surface: #17111b;
+  --color-inverse-primary: #861fdc;
+  --color-surface-container-lowest: #110c16;
+  --color-secondary-fixed: #f0dbff;
+  --color-secondary-fixed-dim: #ddb8ff;
+  --color-background: #17111b;
+  --color-on-surface: #ebdfee;
+  --color-on-primary: #490080;
+  --color-tertiary-fixed: #ffdcc1;
+  --color-tertiary-fixed-dim: #ffb779;
+  --color-tertiary-container: #ac661e;
+  --color-primary-fixed: #f0dbff;
+  --color-on-tertiary-fixed-variant: #6c3a00;
+  --color-on-secondary: #44186d;
+  --color-on-secondary-container: #d3a5ff;
+  --color-primary-container: #b76dff;
+  --color-on-tertiary-fixed: #2e1500;
+  --color-secondary: #ddb8ff;
+  --color-inverse-surface: #ebdfee;
+  --color-secondary-container: #5f3488;
+  --color-primary: #ddb7ff;
+  --color-on-primary-fixed: #2c0051;
+  --color-primary-fixed-dim: #ddb7ff;
+  --color-on-primary-container: #400071;
+  --color-surface-variant: #39323d;
+  --color-error-container: #93000a;
+  --color-surface-container-highest: #39323d;
+  --color-inverse-on-surface: #352e39;
+  --color-on-tertiary-container: #0c0300;
+  --color-on-secondary-fixed: #2c0051;
+
+  --spacing-stack_md: 16px;
+  --spacing-margin: 32px;
+  --spacing-gutter: 24px;
+  --spacing-unit: 4px;
+  --spacing-container_max_width: 1280px;
+  --spacing-stack_lg: 32px;
+  --spacing-stack_sm: 8px;
+
+  --font-body-lg: var(--font-epilogue);
+  --font-caption: var(--font-be-vietnam-pro);
+  --font-display: var(--font-inter);
+  --font-body-sm: var(--font-epilogue);
+  --font-body-md: var(--font-epilogue);
+  --font-h1: var(--font-inter);
+  --font-button: var(--font-be-vietnam-pro);
+  --font-h2: var(--font-inter);
+  --font-h3: var(--font-inter);
+
+  --text-h2: 24px;
+  --text-h2--line-height: 1.3;
+  --text-h2--font-weight: 600;
+
+  --text-display: 48px;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 700;
+
+  --text-caption: 12px;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.02em;
+  --text-caption--font-weight: 500;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.6;
+  --text-body-md--font-weight: 400;
+
+  --text-h3: 20px;
+  --text-h3--line-height: 1.4;
+  --text-h3--font-weight: 600;
+
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.5;
+  --text-body-sm--font-weight: 400;
+
+  --text-h1: 32px;
+  --text-h1--line-height: 1.2;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h1--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--font-weight: 400;
+
+  --text-button: 14px;
+  --text-button--line-height: 1;
+  --text-button--letter-spacing: 0.01em;
+  --text-button--font-weight: 600;
+}
+
+@utility glass-panel {
+  background: linear-gradient(145deg, rgba(33, 31, 36, 0.7) 0%, rgba(20, 18, 24, 0.8) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid;
+  border-image-source: linear-gradient(to bottom right, rgba(207, 188, 255, 0.2), rgba(207, 188, 255, 0.05));
+  border-image-slice: 1;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface-container-lowest);
+    color: var(--color-on-surface);
+  }
+}
