@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import Link from "next/link";
@@ -8,9 +8,19 @@ import Sidebar from "@/components/Sidebar";
 import NumberTicker from "@/components/NumberTicker";
 import { motion } from "framer-motion";
 
+type TimetableClass = {
+  id: string;
+  subject: string;
+  day: string;
+  start_time: string;
+  end_time: string;
+  location: string | null;
+  notes?: string | null;
+  color: string;
+};
+
 export default function DashboardPage() {
   const [userName, setUserName] = useState("Student");
-  const [userEmail, setUserEmail] = useState("");
   const [loading, setLoading] = useState(true);
   
   // Real Data State
@@ -20,11 +30,12 @@ export default function DashboardPage() {
   const [studyStreak, setStudyStreak] = useState(0);
   const [last7DaysStudy, setLast7DaysStudy] = useState<{date: string, seconds: number}[]>([]);
   const [last7DaysExpenses, setLast7DaysExpenses] = useState<{date: string, amount: number}[]>([]);
-  const [todayClasses, setTodayClasses] = useState<any[]>([]);
+  const [todayClasses, setTodayClasses] = useState<TimetableClass[]>([]);
   const [upcomingDues, setUpcomingDues] = useState<{name: string, amount: number, due_day: number, is_paid: boolean}[]>([]);
   
   const router = useRouter();
-  const supabase = createClient();
+  // Memoize the supabase client so it's stable across renders
+  const supabase = useMemo(() => createClient(), []);
 
   useEffect(() => {
     const fetchUserAndData = async () => {
@@ -32,7 +43,6 @@ export default function DashboardPage() {
       if (user) {
         const name = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || "Student";
         setUserName(name);
-        setUserEmail(user.email || "");
 
         // 1. Fetch Today's Study Sessions
         const today = new Date().toISOString().split('T')[0];
@@ -102,9 +112,8 @@ export default function DashboardPage() {
     };
 
     fetchUserAndData();
-  }, [router, supabase]);
-
-  const currentDate = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router]);
 
   // Calculations for UI
   const todayStudyHours = todayStudySeconds / 3600;
@@ -172,7 +181,7 @@ export default function DashboardPage() {
                 <div className="absolute inset-0 bg-gradient-to-br from-violet-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 <div className="relative z-10 flex flex-col h-full gap-4 justify-between">
                   <div className="flex justify-between items-start">
-                    <h3 className="text-body-md font-body-md text-on-surface-variant">Today's Focus</h3>
+                    <h3 className="text-body-md font-body-md text-on-surface-variant">Today&apos;s Focus</h3>
                     <span className="material-symbols-outlined text-violet-400">timer</span>
                   </div>
                   <div>
@@ -208,7 +217,7 @@ export default function DashboardPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-orange-500 shadow-[0_0_8px_rgba(249,115,22,0.6)] animate-pulse"></span>
-                      <span className="text-caption font-caption text-orange-400">You're on fire!</span>
+                      <span className="text-caption font-caption text-orange-400">You&apos;re on fire!</span>
                     </div>
                   </div>
                 </div>
@@ -219,7 +228,7 @@ export default function DashboardPage() {
                 <div className="absolute inset-0 bg-gradient-to-br from-[#06B6D4]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 <div className="relative z-10 flex flex-col h-full gap-4 justify-between">
                   <div className="flex justify-between items-start">
-                    <h3 className="text-body-md font-body-md text-on-surface-variant">Today's Spend</h3>
+                    <h3 className="text-body-md font-body-md text-on-surface-variant">Today&apos;s Spend</h3>
                     <span className="material-symbols-outlined text-[#06B6D4]">account_balance_wallet</span>
                   </div>
                   <div>
@@ -246,7 +255,7 @@ export default function DashboardPage() {
                 <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 <div className="relative z-10 flex flex-col h-full gap-4">
                   <div className="flex justify-between items-start">
-                    <h3 className="text-body-md font-body-md text-on-surface-variant">Today's Classes</h3>
+                    <h3 className="text-body-md font-body-md text-on-surface-variant">Today&apos;s Classes</h3>
                     <span className="material-symbols-outlined text-cyan-400">calendar_month</span>
                   </div>
                   <div className="flex-1 flex flex-col gap-2 overflow-y-auto max-h-[80px] pr-2">
@@ -259,7 +268,7 @@ export default function DashboardPage() {
                         </div>
                       </div>
                     ) : (
-                      todayClasses.sort((a, b) => a.start_time.localeCompare(b.start_time)).map((c, i) => (
+                      [...todayClasses].sort((a, b) => a.start_time.localeCompare(b.start_time)).map((c, i) => (
                         <div key={i} className="flex items-center gap-3 bg-white/5 p-2 rounded-lg">
                           <div className="w-1 h-full rounded-full min-h-[24px]" style={{ backgroundColor: c.color }}></div>
                           <div className="flex flex-col">

@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
-import Link from "next/link";
 import Sidebar from "@/components/Sidebar";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -52,7 +51,7 @@ export default function TimetablePage() {
   const [nextClassMsg, setNextClassMsg] = useState("Calculating...");
 
   const router = useRouter();
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
 
   useEffect(() => {
     const fetchUserAndData = async () => {
@@ -70,7 +69,8 @@ export default function TimetablePage() {
     };
 
     fetchUserAndData();
-  }, [router, supabase]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router]);
 
   useEffect(() => {
     // Calculate Next Class

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useMotionValue, useSpring, useTransform, useScroll } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Logo } from "@/components/Logo";
 import ParticleNetwork from "@/components/ParticleNetwork";
 

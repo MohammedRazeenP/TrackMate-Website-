@@ -4,7 +4,7 @@ import { motion, useSpring, useTransform } from "framer-motion";
 import { useEffect } from "react";
 
 export default function NumberTicker({ value, format = (v: number) => Math.round(v).toString() }: { value: number, format?: (v: number) => string }) {
-  const springValue = useSpring(0, { stiffness: 100, damping: 30, duration: 1500 });
+  const springValue = useSpring(0, { stiffness: 100, damping: 30 });
   
   useEffect(() => {
     springValue.set(value);

@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import { motion } from "framer-motion";
 import AuthBackground from "@/components/AuthBackground";
 import { Logo } from "@/components/Logo";
-import { User, GraduationCap, BookOpen, Calendar, ArrowRight, SkipForward, Sparkles } from "lucide-react";
+import { User, GraduationCap, BookOpen, ArrowRight, SkipForward, Sparkles } from "lucide-react";
 
 const COURSES = [
   "B.Tech", "BCA", "BBA", "B.Sc", "B.Com", "B.A",
@@ -30,7 +30,7 @@ export default function ProfileSetupPage() {
   const [collegeFocused, setCollegeFocused] = useState(false);
 
   const router = useRouter();
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
 
   useEffect(() => {
     const checkUser = async () => {

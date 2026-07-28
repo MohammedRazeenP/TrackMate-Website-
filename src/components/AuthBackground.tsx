@@ -12,7 +12,7 @@ export default function AuthBackground() {
     if (!ctx) return;
 
     let animationId: number;
-    let particles: Particle[] = [];
+    const particles: Particle[] = [];
 
     interface Particle {
       x: number;
@@ -47,10 +47,7 @@ export default function AuthBackground() {
       });
     }
 
-    let time = 0;
-
     const animate = () => {
-      time += 0.003;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       // Draw particles

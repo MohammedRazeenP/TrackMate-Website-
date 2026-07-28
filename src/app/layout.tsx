@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Epilogue, Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 import ClientProviders from "@/components/ClientProviders";
+import MobileNav from "@/components/MobileNav";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -98,6 +99,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-sans">
         <ClientProviders>{children}</ClientProviders>
+        <MobileNav />
       </body>
     </html>
   );

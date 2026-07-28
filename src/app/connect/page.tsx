@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import Sidebar from "@/components/Sidebar";
@@ -53,7 +53,7 @@ export default function ConnectPage() {
   const [actionLoading, setActionLoading] = useState<string | null>(null);
 
   const router = useRouter();
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
 
   const fetchData = useCallback(async (uid: string) => {
     // 1. Fetch all profiles except self

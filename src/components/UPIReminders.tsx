@@ -55,7 +55,6 @@ export default function UPIReminders({ userId }: { userId: string }) {
     return daysInMonth - todayDay + dueDay;
   };
 
-  const unpaidCount = items.filter(i => !i.is_paid).length;
   const dueTodayCount = items.filter(i => !i.is_paid && i.due_day === todayDay).length;
 
   return (
@@ -112,7 +111,6 @@ export default function UPIReminders({ userId }: { userId: string }) {
           {items.map(item => {
             const daysLeft = getDaysRemaining(item.due_day);
             const isDueToday = item.due_day === todayDay;
-            const isOverdue = !item.is_paid && daysLeft === 0;
             return (
               <motion.div key={item.id} layout
                 className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${

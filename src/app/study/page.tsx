@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useState, useRef, useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import Sidebar from "@/components/Sidebar";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 
 type Subject = {
   id: string;
@@ -35,7 +35,6 @@ const MOTIVATIONAL_QUOTES = [
 ];
 
 export default function StudyTrackerPage() {
-  const [userName, setUserName] = useState("Student");
   const [userId, setUserId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   
@@ -67,14 +66,13 @@ export default function StudyTrackerPage() {
   const [newSubGoalHrs, setNewSubGoalHrs] = useState("10");
 
   const router = useRouter();
-  const supabase = createClient();
+  // Memoize supabase client to prevent infinite re-renders
+  const supabase = useMemo(() => createClient(), []);
 
   useEffect(() => {
     const fetchUserAndData = async () => {
       const { data: { user } } = await supabase.auth.getUser();
       if (user) {
-        const name = user.user_metadata?.full_name || user.user_metadata?.name || user.email?.split('@')[0] || "Student";
-        setUserName(name);
         setUserId(user.id);
         
         const { data: subData } = await supabase.from('subjects').select('*').eq('user_id', user.id);
@@ -96,8 +94,8 @@ export default function StudyTrackerPage() {
            const todaySess = allSess.filter(s => s.date === todayStr);
            setSessions(todaySess);
 
-           let studyByDate: Record<string, number> = {};
-           let subjectStats: Record<string, number> = {};
+           const studyByDate: Record<string, number> = {};
+           const subjectStats: Record<string, number> = {};
 
            allSess.forEach(s => {
               studyByDate[s.date] = (studyByDate[s.date] || 0) + s.duration;
@@ -146,11 +144,13 @@ export default function StudyTrackerPage() {
     };
 
     fetchUserAndData();
-  }, [router, supabase]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [supabase]);
 
   const playBeep = useCallback(() => {
     try {
-      const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const audioCtx = new AudioCtx();
       const oscillator = audioCtx.createOscillator();
       const gainNode = audioCtx.createGain();
       oscillator.type = 'sine';
@@ -160,12 +160,12 @@ export default function StudyTrackerPage() {
       gainNode.connect(audioCtx.destination);
       oscillator.start();
       oscillator.stop(audioCtx.currentTime + 0.5);
-    } catch (e) {
+    } catch {
       console.log("Audio play failed");
     }
   }, []);
 
-  const saveSession = async (duration: number) => {
+  const saveSession = useCallback(async (duration: number) => {
     if (!userId || !activeSubject) return;
     const today = new Date().toISOString().split('T')[0];
     const newSession = { user_id: userId, subject: activeSubject, duration, date: today };
@@ -181,7 +181,7 @@ export default function StudyTrackerPage() {
         ...prev, [activeSubject]: (prev[activeSubject] || 0) + duration
       }));
     }
-  };
+  }, [userId, activeSubject, supabase]);
 
   const handleTimerComplete = useCallback(async () => {
     setIsActive(false);
@@ -316,7 +316,7 @@ export default function StudyTrackerPage() {
         <div className="fixed inset-0 bg-[#0A0A0F]/95 backdrop-blur-sm z-40 transition-all duration-500 flex flex-col items-center justify-between py-24 pointer-events-auto">
            {/* We leave the center empty for the timer to be elevated via z-index */}
            <div className="text-white/60 font-medium tracking-wider text-sm mt-auto absolute bottom-12 animate-pulse">
-             "{quote}"
+             &ldquo;{quote}&rdquo;
            </div>
         </div>
       )}
@@ -468,7 +468,7 @@ export default function StudyTrackerPage() {
 
               {/* Bottom Row: 7 Day Bar Chart */}
               <div className="bg-[#13131A] rounded-2xl border border-white/5 p-6 shadow-[0_4px_24px_-1px_rgba(0,0,0,0.2)] flex flex-col flex-1">
-                <h3 className="text-white font-medium mb-6">Last 7 Days (Study Hours)</h3>
+                  <h3 className="text-white font-medium mb-6">Last 7 Days &mdash; Study Hours</h3>
                 <div className="flex-1 flex items-end justify-between gap-3 pt-4">
                   {last7DaysStudy.map((day, i) => {
                      const heightPercentage = Math.max((day.seconds / maxStudySeconds) * 100, 5); 
@@ -548,7 +548,7 @@ export default function StudyTrackerPage() {
                <div className="flex justify-between items-center mb-6">
                  <h3 className="text-lg font-medium text-white flex items-center gap-2">
                    <span className="material-symbols-outlined text-[#7C3AED]">history</span>
-                   Today's Log
+Today&apos;s Log
                  </h3>
                </div>
                

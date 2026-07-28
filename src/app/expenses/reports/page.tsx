@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import Sidebar from "@/components/Sidebar";
@@ -38,7 +38,7 @@ export default function BudgetReportsPage() {
   const [prevMonthExpenses, setPrevMonthExpenses] = useState<Expense[]>([]);
 
   const router = useRouter();
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
 
   useEffect(() => {
     const fetchUser = async () => {
@@ -51,7 +51,8 @@ export default function BudgetReportsPage() {
       setLoading(false);
     };
     fetchUser();
-  }, [router, supabase]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router]);
 
   useEffect(() => {
     if (!userId) return;

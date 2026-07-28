@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import Sidebar from "@/components/Sidebar";
@@ -55,7 +55,7 @@ export default function ExpensesPage() {
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
 
   const router = useRouter();
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
 
   useEffect(() => {
     const init = async () => {
@@ -89,7 +89,8 @@ export default function ExpensesPage() {
       setLoading(false);
     };
     init();
-  }, [router, supabase]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router]);
 
   const handleAddExpense = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -304,7 +305,7 @@ export default function ExpensesPage() {
                         <div className={`absolute -right-8 -top-8 w-32 h-32 rounded-full blur-3xl ${pct >= 100 ? "bg-red-500/15" : pct >= 80 ? "bg-amber-500/15" : "bg-violet-500/10"}`} />
                         <div className="relative">
                           <div className="flex justify-between items-start mb-4">
-                            <h3 className="text-sm font-semibold text-white/60">Today's Spend</h3>
+                            <h3 className="text-sm font-semibold text-white/60">Today&apos;s Spend</h3>
                             {pct >= 100 && <span className="px-2 py-0.5 rounded-md bg-red-500/15 text-red-400 text-[10px] font-bold border border-red-500/25">EXCEEDED</span>}
                             {pct >= 80 && pct < 100 && <span className="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 text-[10px] font-bold border border-amber-500/25">WARNING</span>}
                           </div>
@@ -379,7 +380,7 @@ export default function ExpensesPage() {
                     {/* Transactions List */}
                     <div className="bg-[#13131A] border border-white/[0.06] rounded-2xl flex flex-col min-h-[300px]">
                       <div className="px-6 py-4 border-b border-white/[0.06] flex justify-between items-center">
-                        <h3 className="font-bold text-white">Today's Transactions</h3>
+                        <h3 className="font-bold text-white">Today&apos;s Transactions</h3>
                         <span className="text-white/30 text-xs">{expenses.length} items</span>
                       </div>
                       <div className="p-2 flex-1 overflow-y-auto">

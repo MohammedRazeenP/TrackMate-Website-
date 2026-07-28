@@ -26,11 +26,6 @@ export default function BillSplit({ userId }: { userId: string }) {
   const [splitMode, setSplitMode] = useState<"equal" | "custom">("equal");
   const [customAmounts, setCustomAmounts] = useState<string[]>(["", ""]);
 
-  useEffect(() => {
-    fetchSplits();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userId]);
-
   const fetchSplits = async () => {
     const { data } = await supabase
       .from("bill_splits")
@@ -39,6 +34,14 @@ export default function BillSplit({ userId }: { userId: string }) {
       .order("created_at", { ascending: false });
     if (data) setSplits(data as Split[]);
   };
+
+  useEffect(() => {
+    const load = async () => {
+      await fetchSplits();
+    };
+    load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId]);
 
   const addFriendField = () => {
     setFriendNames([...friendNames, ""]);
